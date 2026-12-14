@@ -1,0 +1,15 @@
+FROM kalilinux/kali-rolling
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt update && apt install -y \
+    adduser \
+    iproute2 \
+    iputils-ping \
+    tcpdump \
+    tshark \
+    nmap \
+    kali-tools-sniffing-spoofing \
+    && rm -rf /var/lib/apt/lists/*
+
+CMD ["bash"]

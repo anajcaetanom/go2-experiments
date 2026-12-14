@@ -1,0 +1,33 @@
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Instalação das dependências do sistema e pacotes exigidos pelo simulador
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    cmake \
+    git \
+    libyaml-cpp-dev \
+    libspdlog-dev \
+    libboost-all-dev \
+    libglfw3-dev \
+    libx11-dev \
+    libglew-dev \
+    libgl1-mesa-dev \
+    iproute2 \
+    wireshark \
+    && rm -rf /var/lib/apt/lists/*
+
+# Cópia do diretório local para dentro da imagem
+COPY unitree_sdk2 /opt/unitree_robotics
+COPY mujoco_copy /root/.mujoco
+
+# Variáveis para mapeamento de vídeo no Linux
+ENV NVIDIA_VISIBLE_DEVICES=all
+ENV NVIDIA_DRIVER_CAPABILITIES=graphics
+
+# Variáveis de caminho de libs
+ENV LD_LIBRARY_PATH=/root/.mujoco/mujoco-3.13.0/lib:/opt/unitree_robotics/thirdparty/lib/x86_64
+ENV CYCLONEDDS_URI=file:///root/cyclonedds_unicast.xml
+
+CMD ["/bin/bash"]
