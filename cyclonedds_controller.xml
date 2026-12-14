@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CycloneDDS xmlns="https://cdds.io/config">
+    <Domain id="any">
+        <General>
+            <Interfaces>
+                <!-- Especifica a interface física conectada à rede do robô -->
+                <NetworkInterface name="eth1" />
+            </Interfaces>
+            <!-- Desativa o uso de Multicast na descoberta e na entrega de dados -->
+            <AllowMulticast>false</AllowMulticast>
+        </General>
+        <Discovery>
+            <Peers>
+                <!-- Endereço IP do dispositivo/robô com o qual deseja se comunicar -->
+                <Peer address="10.0.0.1" />
+                <!-- Endereço de loopback para permitir comunicação entre processos locais -->
+                <Peer address="127.0.0.1" />
+            </Peers>
+        </Discovery>
+        <!-- Desativa SHM para forçar o roteamento pela eth1 -->
+        <SharedMemory>
+            <Enable>false</Enable>
+        </SharedMemory>
+    </Domain>
+</CycloneDDS><?xml version="1.0" encoding="UTF-8" ?>
+<CycloneDDS xmlns="https://cdds.io/config">
+    <Domain id="any">
+        <General>
+            <Interfaces>
+                <!-- Especifica a interface física conectada à rede do robô -->
+                <NetworkInterface name="eth1" />
+            </Interfaces>
+            <!-- Desativa o uso de Multicast na descoberta e na entrega de dados -->
+            <AllowMulticast>false</AllowMulticast>
+        </General>
+        <Discovery>
+            <Peers>
+                <!-- Endereço IP do dispositivo/robô com o qual deseja se comunicar -->
+                <Peer address="10.0.0.2" />
+                <!-- Endereço de loopback para permitir comunicação entre processos locais -->
+                <Peer address="127.0.0.1" />
+            </Peers>
+        </Discovery>
+        <!-- Desativa SHM para forçar o roteamento pela eth1 -->
+        <SharedMemory>
+            <Enable>false</Enable>
+        </SharedMemory>
+    </Domain>
+</CycloneDDS>
