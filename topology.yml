@@ -1,0 +1,52 @@
+name: mujoco_network
+
+topology:
+  nodes:
+    switch:
+      kind: bridge
+      
+    robot:
+      kind: linux
+      image: img_mujoco
+      env:
+        DISPLAY: ${DISPLAY}
+      binds:
+        - /tmp/.X11-unix:/tmp/.X11-unix
+        - ~/lab_mujoco/unitree_mujoco:/root/unitree_mujoco
+				- ~/lab_mujoco/rl_sar:/root/rl_sar
+        - ~/lab_mujoco/cyclonedds_robot.xml:/root/cyclonedds_unicast.xml
+      cap-add:
+        - NET_ADMIN
+        - NET_RAW
+      exec:
+        - ip addr add 10.0.0.1/24 dev eth1
+        - sysctl -w net.ipv6.conf.all.disable_ipv6=1
+
+    controller:
+      kind: linux
+      image: img_controller
+      binds:
+        - ~/lab_mujoco/unitree_mujoco:/root/unitree_mujoco
+        - ~/lab_mujoco/cyclonedds_controller.xml:/root/cyclonedds_unicast.xml
+      exec:
+        - ip addr add 10.0.0.2/24 dev eth1
+        - sysctl -w net.ipv6.conf.all.disable_ipv6=1
+
+    attacker:
+      kind: linux
+      image: img_attacker
+      env:
+        DISPLAY: ${DISPLAY}
+      binds:
+        - /tmp/.X11-unix:/tmp/.X11-unix
+      cap-add:
+        - NET_ADMIN
+        - NET_RAW
+      exec:
+        - ip addr add 10.0.0.3/24 dev eth1
+        - sysctl -w net.ipv6.conf.all.disable_ipv6=1
+
+  links:
+    - endpoints: ["robot:eth1", "switch:eth1"]
+    - endpoints: ["controller:eth1", "switch:eth2"]
+    - endpoints: ["attacker:eth1", "switch:eth3"]
