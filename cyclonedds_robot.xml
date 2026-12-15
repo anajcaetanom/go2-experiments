@@ -5,8 +5,8 @@
             <Interfaces>
                 <!-- Especifica a interface física conectada à rede do robô -->
                 <NetworkInterface name="eth1" />
-                <!-- Desativa o uso de Multicast na descoberta e na entrega de dados -->
             </Interfaces>
+            <!-- Desativa o uso de Multicast na descoberta e na entrega de dados -->
             <AllowMulticast>false</AllowMulticast>
         </General>
         <Discovery>

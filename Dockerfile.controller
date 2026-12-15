@@ -21,6 +21,9 @@ RUN apt-get update && apt-get install -y \
     liblcm-dev \
     iproute2 \
     wireshark \
+    htop \
+    sysstat \
+    iperf3 \
     && rm -rf /var/lib/apt/lists/*
 
 # Cópia do diretório local para dentro da imagem

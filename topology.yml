@@ -1,4 +1,4 @@
-name: mujoco_network
+name: mujoco-net
 
 topology:
   nodes:
@@ -13,7 +13,6 @@ topology:
       binds:
         - /tmp/.X11-unix:/tmp/.X11-unix
         - ~/lab_mujoco/unitree_mujoco:/root/unitree_mujoco
-				- ~/lab_mujoco/rl_sar:/root/rl_sar
         - ~/lab_mujoco/cyclonedds_robot.xml:/root/cyclonedds_unicast.xml
       cap-add:
         - NET_ADMIN
@@ -21,12 +20,18 @@ topology:
       exec:
         - ip addr add 10.0.0.1/24 dev eth1
         - sysctl -w net.ipv6.conf.all.disable_ipv6=1
+        - ip link add ifb0 type ifb
+        - ip link set ifb0 up
+        - "tc qdisc add dev eth1 handle ffff: ingress"
+        - "tc filter add dev eth1 parent ffff: protocol all u32 match u32 0 0 action mirred egress redirect dev ifb0"
+        - tc qdisc replace dev ifb0 root tbf rate 30mbit burst 64kbit latency 25ms
 
     controller:
       kind: linux
       image: img_controller
       binds:
         - ~/lab_mujoco/unitree_mujoco:/root/unitree_mujoco
+        - ~/lab_mujoco/rl_sar:/root/rl_sar
         - ~/lab_mujoco/cyclonedds_controller.xml:/root/cyclonedds_unicast.xml
       exec:
         - ip addr add 10.0.0.2/24 dev eth1

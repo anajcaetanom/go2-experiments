@@ -16,6 +16,10 @@ RUN apt-get update && apt-get install -y \
     libgl1-mesa-dev \
     iproute2 \
     wireshark \
+    tshark \
+    htop \
+    sysstat \
+    iperf3 \
     && rm -rf /var/lib/apt/lists/*
 
 # Cópia do diretório local para dentro da imagem
